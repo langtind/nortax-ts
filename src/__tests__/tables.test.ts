@@ -32,9 +32,16 @@ describe('Tax Table Validation', () => {
     });
   });
 
+  describe('2027 tables', () => {
+    it('should validate correct tables for 2027', () => {
+      expect(isValidTableForYear('8150', 2027)).toBe(true);
+      expect(isValidTableForYear('7100', 2027)).toBe(false);
+    });
+  });
+
   describe('Invalid years', () => {
     it('should return false for years outside valid range', () => {
-      expect(isValidTableForYear('8150', 2027)).toBe(false);
+      expect(isValidTableForYear('8150', 2028)).toBe(false);
     });
   });
 });
